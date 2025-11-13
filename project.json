@@ -1,0 +1,18 @@
+{
+  "ID": {
+    "GUID": "38cad565-dad2-4481-a600-9a0f4c72b0b3",
+    "TAGURI": "lionkimbro@gmail.com,2025-11-04:project:pexcon",
+    "NAME": "pexcon"
+  },
+  "INFO": {
+    "TITLE": "Python Execution Context",
+    "DESC": "a communicable, memory-persisting, pause, resumable, and module-reloadable, Python execution context for dynamic real-time development",
+    "TAGS": ["python", "infrastructure", "execution"]
+  },
+  "TIMESTAMPS": {
+    "START_TEXT": "2025-11-04",
+    "START": 1762243200,
+    "CREATED": 1762925923
+  }
+}
+

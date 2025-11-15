@@ -185,7 +185,7 @@ def pixie_import(name):
             kind = "INIT"
         mod = importlib.import_module(name)
 
-    _maybe_call_pexcon_message(mod, kind)
+    _maybe_call_pexcon_event(mod, kind)
 
     if not in_loaded_pixies:
         state_db["loaded_pixies"].append(name)
@@ -193,23 +193,23 @@ def pixie_import(name):
     return mod
 
 
-def _maybe_call_pexcon_message(mod, kind):
-    """If the module defines pexcon_message(kind), call it."""
-    fn = getattr(mod, "pexcon_message", None)
+def _maybe_call_pexcon_event(mod, kind):
+    """If the module defines pexcon_event(kind), call it."""
+    fn = getattr(mod, "pexcon_event", None)
     if callable(fn):
-        log("pexcon message", f"Sending {kind} → {mod.__name__}")
+        log("pexcon event", f"Sending {kind} → {mod.__name__}")
         try:
             fn(kind)
         except Exception as e:
             tb = traceback.format_exc()
-            log("pexcon message error",
+            log("pexcon event error",
                 f"Error delivering {kind} to {mod.__name__}: {e}\n{tb}")
     else:
-        log("pexcon message skip", f"No callable pexcon_message in {mod.__name__}")
+        log("pexcon event skip", f"No callable pexcon_event in {mod.__name__}")
 
 
 def _broadcast(kind: str):
-    """Send a lifecycle message to every loaded pixie, in load order."""
+    """Send a lifecycle event to every loaded pixie, in load order."""
     for name in state_db["loaded_pixies"]:
         mod = sys.modules.get(name)
         if not mod:
@@ -217,7 +217,7 @@ def _broadcast(kind: str):
             msg = f"Loaded pixie '{name}' missing from sys.modules during {kind} broadcast."
             log("pexcon bradcast FATAL", msg)
             raise RuntimeError(msg)
-        _maybe_call_pexcon_message(mod, kind)
+        _maybe_call_pexcon_event(mod, kind)
 
 
 def _persist():
